@@ -1,0 +1,5 @@
+---
+// A label that slides up and is replaced by a copy of itself on hover. Pure CSS (see .roll in global.css).
+const { label } = Astro.props;
+---
+<span class="roll" data-t={label}><span>{label}</span></span>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Cta from '../components/Cta.astro';
+import Arrow from '../components/Arrow.astro';
+import Roll from '../components/Roll.astro';
+import { getCollection } from 'astro:content';
+import { SERVICES, PROCESS } from '../data/services';
+
+const show = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS;
+const all = (await getCollection('projects')).filter(p => show || !p.data.draft);
+const featured = all.filter(p => p.data.featured).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const lead = ['We', 'build', 'the', 'software', 'and', 'systems', 'your', 'business'];
+const em = ['runs', 'on.'];
+const BASE = import.meta.env.BASE_URL;
+---
+<Base>
+  <section class="hero">
+    <div class="hero-fx" data-hero-fx aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow hero-fade">Digital studio in Cairo</p>
+      <h1 class="h1" aria-label="We build the software and systems your business runs on.">
+        <span aria-hidden="true">
+          {lead.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}
+          <em class="serif">{em.map((w, i) => <><span class="w"><span style={`--i:${lead.length + i}`}>{w}</span></span>{i < em.length - 1 ? ' ' : ''}</>)}</em>
+        </span>
+      </h1>
+      <div class="hero-bottom hero-fade">
+        <p class="lead">QORVA builds websites, software and automation, and tests the security of what you already run. Tell us what's in your way and we'll tell you how we'd handle it.</p>
+        <div class="hero-actions">
+          <a class="btn" href={`${BASE}contact/`}>Tell us about your project <Arrow /></a>
+          <a class="link" href={`${BASE}work/`}>See our work</a>
+        </div>
+      </div>
+      <p class="hero-hint hero-fade">Click or tap the grid</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal>What we do</p>
+          <h2 class="sec-title" data-reveal style="--d:1">What we can help with.<br /><span class="tone">One team for all of it.</span></h2>
+        </div>
+        <a class="link" href={`${BASE}services/`} data-reveal style="--d:2">All services <Arrow /></a>
+      </div>
+      <div class="tiles">
+        {SERVICES.map((s, i) => (
+          <article class="tile" data-light data-reveal style={`--d:${i}`}>
+            <ul class="tags">{s.chips.slice(0, 2).map(c => <li>{c}</li>)}</ul>
+            <h3 class="tile-name"><a href={`${BASE}services/#${s.id}`}>{s.title}</a></h3>
+            <p class="tile-sub">{s.short}</p>
+            <span class="tile-link" aria-hidden="true">
+              <Roll label="View service" />
+              <span class="tile-go"><Arrow size={14} /><Arrow size={14} /></span>
+            </span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" data-reveal>Recent projects</h2>
+        <a class="link" href={`${BASE}work/`} data-reveal>All projects <Arrow /></a>
+      </div>
+      {featured.length > 0
+        ? <div class="work-grid">{featured.map((p, i) => <ProjectCard project={p} i={i} />)}</div>
+        : <div class="empty" data-reveal>Case studies will appear here as we publish them. If you'd like to talk about your own project, <a class="link" href={`${BASE}contact/`}>get in touch</a>.</div>}
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2" style="margin-bottom:56px" data-reveal>How a project runs</h2>
+      <div class="steps">
+        {PROCESS.map((s, i) => <div class="step" data-reveal style={`--d:${i}`}><span class="n">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

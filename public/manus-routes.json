@@ -1,0 +1,9 @@
+{
+  "routes": [
+    {"path":"/Portfolio_Website/", "title":"QORVA"},
+    {"path":"/Portfolio_Website/about/", "title":"About — QORVA"},
+    {"path":"/Portfolio_Website/services/", "title":"Services — QORVA"},
+    {"path":"/Portfolio_Website/work/", "title":"Work — QORVA"},
+    {"path":"/Portfolio_Website/contact/", "title":"Contact — QORVA"}
+  ]
+}
