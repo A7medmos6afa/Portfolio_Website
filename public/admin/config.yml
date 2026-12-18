@@ -2,12 +2,12 @@
 # Before it works online you must set up GitHub sign-in (see README, "Content admin").
 backend:
   name: github
-  repo: A7medmos6afa/Portfolio_Website
+  repo: A7medmos6afa/Portfolio_Website_v2
   branch: main
   # base_url: https://YOUR-OAUTH-PROXY.example   # required for GitHub login on Cloudflare Pages
 
 media_folder: public/uploads
-public_folder: /Portfolio_Website/uploads
+public_folder: /Portfolio_Website_v2/uploads
 publish_mode: simple
 locale: en
 
