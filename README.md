@@ -53,7 +53,7 @@ Design tokens live at the top of `global.css` (`--accent`, `--bg`, `--ink`...). 
 `.github/workflows/deploy-pages.yml` builds and publishes the site on every push to `main`.
 In the repository go to **Settings > Pages** and set the source to **GitHub Actions**.
 `site` and `base` in `astro.config.mjs` are configured for this repository's GitHub Pages URL:
-`https://a7medmos6afa.github.io/Portfolio_Website/`. If the repository name changes, update both values and
+`https://a7medmos6afa.github.io/Portfolio_Website_v2/`. The Astro `base` is `/Portfolio_Website_v2`. If the repository name changes, update both values and
 keep internal links based on `import.meta.env.BASE_URL`.
 
 ## Licence
